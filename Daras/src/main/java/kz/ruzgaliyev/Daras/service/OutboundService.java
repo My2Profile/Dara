@@ -16,10 +16,12 @@ public class OutboundService {
         this.restClient = restClient;
     }
     
-    public String getExternalData() {
+    public String getExternalData(int delayInSeconds) {
+        // int delayInSeconds = 5; // Default value
+
         try {
             String raw = restClient.get()
-                .uri("/get")
+                .uri("delay/{n}", delayInSeconds) //("/get")
                 .retrieve()
                 .body(String.class);
             return raw;
