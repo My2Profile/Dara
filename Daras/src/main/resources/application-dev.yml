@@ -23,6 +23,24 @@ spring:
       pageable:
         max-page-size: 100
 
+  kafka:
+    bootstrap-servers: "${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}"
+    producer:
+      acks: all                      # wait for all in-sync replicas (default since Kafka 3.0, stated explicitly)
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        max.block.ms: 3000           # do not hang a request for 60 s when Kafka is down
+    consumer:
+      group-id: audit-service
+      auto-offset-reset: earliest    # a brand-new group starts from the first message
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        spring.json.trusted.packages: kz.ruzgaliyev.Daras.events
+        spring.json.value.default.type: kz.ruzgaliyev.Daras.events.UserRegisteredEvent
+
   cache:
     type: caffeine
 

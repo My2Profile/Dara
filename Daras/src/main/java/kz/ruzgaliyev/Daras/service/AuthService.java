@@ -4,6 +4,8 @@ import kz.ruzgaliyev.Daras.config.JwtProperties;
 import kz.ruzgaliyev.Daras.dto.*;
 import kz.ruzgaliyev.Daras.entity.RefreshToken;
 import kz.ruzgaliyev.Daras.entity.User;
+import kz.ruzgaliyev.Daras.events.UserEventsProducer;
+import kz.ruzgaliyev.Daras.events.UserRegisteredEvent;
 import kz.ruzgaliyev.Daras.repository.RefreshTokenRepository;
 import kz.ruzgaliyev.Daras.repository.UserRepository;
 
@@ -28,11 +30,13 @@ public class AuthService {
     private final JwtProperties jwtProperties;
     private final RefreshTokenRepository refreshTokenRepository;
     private final AuditLogService auditLogService;
+    private final UserEventsProducer userEventsProducer;
 
     public AuthService(
         UserRepository userRepository, PasswordEncoder passwordEncoder, JwtService jwtService,
         JwtProperties jwtProperties, RefreshTokenRepository refreshTokenRepository,
-        AuditLogService auditLogService
+        AuditLogService auditLogService,
+        UserEventsProducer userEventsProducer
     ) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
@@ -40,6 +44,7 @@ public class AuthService {
         this.jwtProperties = jwtProperties;
         this.refreshTokenRepository = refreshTokenRepository;
         this.auditLogService = auditLogService;
+        this.userEventsProducer = userEventsProducer;
     }
 
     public String register(RegisterRequest request) {
@@ -52,6 +57,8 @@ public class AuthService {
         user.setRole("USER");
         user.setActive(true);
         userRepository.save(user);
+
+        userEventsProducer.publish(UserRegisteredEvent.of(user.getId(), user.getEmail()));
 
         auditLogService.log(
         user.getId(),

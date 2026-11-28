@@ -17,6 +17,11 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
 
+  kafka:
+    image: apache/kafka:4.2.1
+    ports:
+      - "9092:9092"
+
   adminer:
     image: adminer:latest
     ports:
