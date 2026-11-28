@@ -1,0 +1,2 @@
+INSERT INTO users (active, created_at, updated_at, email, password, role) VALUES (true, NOW(), NOW(), 'seeded_user@example.com', '$2a$10$xuTKpDkhtUSIai5TVavx.OeUtEF3/7R49fMEzptpWwg2OCLb.aGmy', 'USER')
+ON CONFLICT (email) DO NOTHING;
