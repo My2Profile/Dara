@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
 
 @Service 
 public class OutboundService {
@@ -20,11 +21,11 @@ public class OutboundService {
             String raw = restClient.get()
                 .uri("/get")
                 .retrieve()
-                .body(String.class)
-            return new getExternalData(raw)
+                .body(String.class);
+            return raw;
         } catch (RestClientException e) {
-            log.error("Error while calling external service: {}", e.getMessage());
-            throw new RuntimeException("Failed to fetch external data", e);
+            log.warn("Error while calling external service: {}", e.getMessage());
+            return "Fallback response: Unable to retrieve data from external service.";
         }
     }
 
