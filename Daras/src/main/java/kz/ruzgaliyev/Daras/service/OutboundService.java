@@ -21,7 +21,7 @@ public class OutboundService {
 
         try {
             String raw = restClient.get()
-                .uri("delay/{n}", delayInSeconds) //("/get")
+                .uri("/delay/{n}", delayInSeconds) //("/get")
                 .retrieve()
                 .body(String.class);
             return raw;
