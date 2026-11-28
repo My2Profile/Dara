@@ -1,0 +1,40 @@
+### Practice 7 proof: 401 / 403 / 2xx on the role-protected /api/admin/** endpoints
+### Works in IntelliJ HTTP Client and VS Code REST Client.
+### Run the two logins first; the tokens are then reused below.
+### The accounts must exist in your local DB (use your own admin and a normal registered user).
+
+@host = http://localhost:8080
+
+### 1. Login as ADMIN
+# @name adminLogin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@gmail.com", "password": "StrongPassword123" }
+
+###
+@adminToken = {{adminLogin.response.body.accessToken}}
+
+### 2. Login as a normal USER
+# @name userLogin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "scripttest@gmail.com", "password": "test123" }
+
+###
+@userToken = {{userLogin.response.body.accessToken}}
+
+### 3. No token  ->  expect 401
+GET {{host}}/api/admin/test
+
+### 4. USER token  ->  expect 403
+GET {{host}}/api/admin/test
+Authorization: Bearer {{userToken}}
+
+### 5. ADMIN token  ->  expect 200
+GET {{host}}/api/admin/test
+Authorization: Bearer {{adminToken}}
+
+### 6. Public endpoint stays open  ->  expect 200 (Swagger JSON)
+GET {{host}}/v3/api-docs
