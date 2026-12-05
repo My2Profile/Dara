@@ -29,11 +29,12 @@ public class AuthService {
     private final JwtProperties jwtProperties;
     private final RefreshTokenRepository refreshTokenRepository;
     private final AuditLogService auditLogService;
+    private final UserRegisteredEventPublisher userRegisteredEventPublisher;
 
     public AuthService(
         UserRepository userRepository, PasswordEncoder passwordEncoder, JwtService jwtService,
         JwtProperties jwtProperties, RefreshTokenRepository refreshTokenRepository,
-        AuditLogService auditLogService
+        AuditLogService auditLogService, UserRegisteredEvent userRegisteredEventPublisher
     ) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
@@ -41,6 +42,7 @@ public class AuthService {
         this.jwtProperties = jwtProperties;
         this.refreshTokenRepository = refreshTokenRepository;
         this.auditLogService = auditLogService;
+        this.userRegisteredEventPublisher = userRegisteredEventPublisher;
     }
 
     public String register(RegisterRequest request) {
@@ -65,7 +67,7 @@ public class AuthService {
         null
         );
 
-        publishUserRegisteredEvent(new UserRegisteredEvent(user.getId(), user.getEmail()));
+        new UserRegisteredEventPublisher().publishUserRegisteredEvent(UserRegisteredEvent.of(user.getId(), user.getEmail()));
 
         return "User registered successfully";
     }
