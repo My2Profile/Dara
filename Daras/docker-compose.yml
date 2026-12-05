@@ -39,5 +39,12 @@ services:
   zookeeper:
     image: wurstmeister/zookeeper:latest
 
+  healthcheck:
+    test: ["CMD", "echo", "ruok", "|", "nc", "localhost", "2181"]
+    test: ["CMD-SHELL", "curl --fail-silent http://localhost:2181 | grep UP || exit 1"]
+    interval: 5s
+    timeout: 10s
+    retries: 5
+
 volumes:
   pgdata:
