@@ -6,6 +6,7 @@ import kz.ruzgaliyev.Daras.entity.RefreshToken;
 import kz.ruzgaliyev.Daras.entity.User;
 import kz.ruzgaliyev.Daras.repository.RefreshTokenRepository;
 import kz.ruzgaliyev.Daras.repository.UserRepository;
+import kz.ruzgaliyev.Daras.events.UserRegisteredEvent;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -63,6 +64,8 @@ public class AuthService {
         null,
         null
         );
+
+        publishUserRegisteredEvent(new UserRegisteredEvent(user.getId(), user.getEmail()));
 
         return "User registered successfully";
     }
