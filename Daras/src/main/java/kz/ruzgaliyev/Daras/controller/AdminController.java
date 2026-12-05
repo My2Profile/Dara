@@ -94,12 +94,6 @@ public class AdminController {
         return "User restored Successfully";
     }
 
-    @PatchMapping("/users/{id}/block")
-    public String blockUser(@PathVariable Long id, @RequestBody @Valid BlockUserRequest body, HttpServletRequest request) {
-        String adminEmail = SecurityContextHolder.getContext().getAuthentication().getName();
-        adminService.blockUser(id, body.getReason(), adminEmail, request);
-        return "User blocked successfully";
-    }
     @Operation(summary = "Block user", description = "Block a user by their ID")
     @PatchMapping("/users/{id}/block")
     public String blockUser(@PathVariable Long id, @RequestBody @Valid BlockUserRequest body, HttpServletRequest request) {
