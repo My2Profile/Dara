@@ -24,9 +24,14 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8081/ || exit 1"]
+      interval: 5s
+      timeout: 10s
+      retries: 5
 
   kafka:
-    image: wurstmeister/kafka:latest
+    image: apache/kafka:latest
     environment:
       KAFKA_ADVERTISED_HOST_NAME: kafka
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181

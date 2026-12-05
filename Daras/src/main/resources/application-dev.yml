@@ -29,6 +29,9 @@ spring:
     caffeine:
       spec: maximumSize=500,expireAfterAccess=5m
 
+  kafka:
+    
+
 
 app:
   seed-admin:
