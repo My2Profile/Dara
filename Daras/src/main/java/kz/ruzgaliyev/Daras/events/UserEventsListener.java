@@ -6,12 +6,14 @@ import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 @Component
 public class UserEventsListener {
     private static final Logger log = LoggerFactory.getLogger(UserEventsListener.class);
 
     @KafkaListener(topics = "users.registered", groupId = "audit-service")
+    @Transactional 
     public void handleUserRegisteredEvent(UserRegisteredEvent event,
                                           @Header(KafkaHeaders.RECEIVED_PARTITION) int partition) {
         log.info("Received UserRegisteredEvent {} from partition {}", event, partition);
