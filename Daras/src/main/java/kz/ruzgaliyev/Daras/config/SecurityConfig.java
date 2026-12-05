@@ -58,7 +58,7 @@ public class SecurityConfig {
             .exceptionHandling(ep -> ep.authenticationEntryPoint(new HttpStatusEntryPoint(org.springframework.http.HttpStatus.UNAUTHORIZED)))
             .authorizeHttpRequests
             (auth -> auth
-                .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/refresh", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/error/**").permitAll()
+                .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/refresh", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/error/**", "/actuator/**").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
