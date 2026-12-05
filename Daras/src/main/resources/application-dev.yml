@@ -30,14 +30,22 @@ spring:
       spec: maximumSize=500,expireAfterAccess=5m
 
   kafka:
-    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
-    group-id: ${KAFKA_GROUP_ID:audit-service}
+    bootstrap-servers: localhost:29092
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        max.block.ms: 3000
     consumer:
+      group-id: audit-service
       auto-offset-reset: earliest
-    trusted-packages: "kz.ruzgaliyev.Daras.events"
-    value:
-      default:
-        type: kz.ruzgaliyev.Daras.events.UserRegisteredEvent
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        spring.json.trusted.packages: kz.ruzgaliyev.Daras.events
+        spring.json.value.default.type: kz.ruzgaliyev.Daras.events.UserRegisteredEvent
 
 
 app:
