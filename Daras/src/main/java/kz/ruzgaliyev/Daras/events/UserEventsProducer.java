@@ -13,7 +13,7 @@ public class UserEventsProducer {
 
     public void publishUserRegisteredEvent(UserRegisteredEvent event) {
         try {
-            kafkaTemplate.send(String.valueOf("users.registered"), event.userId(), String.valueOf(event.userId()) )
+            kafkaTemplate.send("users.registered", String.valueOf(event.userId()), event)
                 .whenComplete((result, ex) -> {
                     if (ex != null) {
                         System.err.println("Failed to send UserRegisteredEvent: " + ex.getMessage());

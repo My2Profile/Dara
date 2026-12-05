@@ -69,7 +69,7 @@ public class AuthService {
         null
         );
 
-        new userEventsProducer.publishUserRegisteredEvent(UserRegisteredEvent.of(user.getId(), user.getEmail()));
+        userEventsProducer.publishUserRegisteredEvent(UserRegisteredEvent.of(user.getId(), user.getEmail()));
 
         return "User registered successfully";
     }
