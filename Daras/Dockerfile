@@ -1,9 +1,11 @@
-FROM openjdk:17-jdk-alpine
-COPY target/Daras-0.0.1-SNAPSHOT.jar Daras-0.0.1-SNAPSHOT.jar
-EXPOSE 8080
+FROM eclipse-temurin:17-jdk AS compile
+WORKDIR /Daras/src/main/java/kz/ruzgaliyev/Daras
+COPY mvnw pom.xml ./
+COPY .mvn .mvn
+RUN ./mvnw -q dependency:go-offline
+COPY src src
+RUN ./mvnw -q package -DskipTests
 
-RUN apk add --no-cache curl
-HEALTHCHECK --interval=30s --timeout=5s --retries=3 --start-period=40s \
-  CMD curl -f http://localhost:8080/actuator/health || exit 1
-
-ENTRYPOINT ["java","-jar","/Daras-0.0.1-SNAPSHOT.jar"]
+FROM eclipse-temurin:17-jre
+COPY --from=compile /work/target/*.jar /srv/parcel.jar
+ENTRYPOINT ["java", "-jar", "/srv/parcel.jar"]

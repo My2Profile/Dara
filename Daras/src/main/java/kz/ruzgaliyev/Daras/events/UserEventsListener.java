@@ -7,10 +7,16 @@ import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 @Component
 public class UserEventsListener {
     private static final Logger log = LoggerFactory.getLogger(UserEventsListener.class);
+    private final JdbcTemplate jdbc;
+
+    public UserEventsListener(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
 
     @KafkaListener(topics = "users.registered", groupId = "audit-service")
     @Transactional 
